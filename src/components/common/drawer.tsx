@@ -63,18 +63,20 @@ const CompleteDrawer = forwardRef<HTMLDivElement, DrawerProps>(
       <div
         ref={ref}
         className={cn(
-          "absolute inset-0 transition-all duration-150  bg-white w-full",
+          "fixed inset-0 z-50 w-full bg-[#dce8df] transition-transform duration-200",
           isOpen ? "" : "-translate-x-full",
           className
         )}
         {...props}
       >
-        <div className="p-4 cursor-pointer float-right border-white">
+        <div className="flex justify-end p-4">
           <CustomButton onClick={onClose}>
             <Icons.close />
           </CustomButton>
         </div>
-        <div role="dialog">{props.children}</div>
+        <div role="dialog" aria-modal="true">
+          {props.children}
+        </div>
       </div>,
       portalRootRef.current
     );

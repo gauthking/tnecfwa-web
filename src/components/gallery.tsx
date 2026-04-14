@@ -21,154 +21,83 @@ import image19 from "../assets/gallerynew8.jpg";
 import image20 from "../assets/upcomingevents5.jpg";
 import image21 from "../assets/upcomingevent4.jpeg";
 import image22 from "../assets/upcomingevent3.jpg";
+import image23 from "../assets/IMG_2167.jpg";
+import image24 from "../assets/IMG_2207.jpg";
+import image25 from "../assets/IMG_2235.jpg";
+import image26 from "../assets/IMG_2254.jpg";
+import image27 from "../assets/IMG_2282.jpg";
+import image28 from "../assets/IMG_2283.jpg";
+
+const firstRowImages = [
+  image1,
+  image2,
+  image11,
+  image3,
+  image4,
+  image5,
+  image2,
+  image1,
+  image4,
+  image12,
+  image13,
+  image14,
+  image15,
+  image16,
+  image23,
+  image24,
+  image25,
+];
+
+const secondRowImages = [
+  image6,
+  image7,
+  image5,
+  image8,
+  image9,
+  image10,
+  image4,
+  image17,
+  image18,
+  image19,
+  image20,
+  image21,
+  image22,
+  image26,
+  image27,
+  image28,
+];
 
 const Gallery = () => {
   return (
-    <div className="min-h-screen max-w-full">
-      <header className="pb-2 px-4 rounded-l-3xl relative top-11 bg-[#AEE5D8] border-2 border-[#c3e0b0] w-fit drop-shadow-xl float-right">
-        <div className="font-kulimpark text-4xl md:text-6xl px-4">gallery</div>
+    <section className=" section-stack">
+      <header className="section-title-row section-title-right">
+        <div className="section-title">gallery</div>
       </header>
-      <Marquee className="p-20 text-sm">
-        <img
-          src={image1}
-          alt="image1"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image2}
-          alt="image2"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image11}
-          alt="image11"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image3}
-          alt="image3"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image4}
-          alt="image4"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
 
-        <img
-          src={image5}
-          alt="image5"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image2}
-          alt="image2"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image1}
-          alt="image1"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image4}
-          alt="image4"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image12}
-          alt="image12"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image13}
-          alt="image13"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image14}
-          alt="image14"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image15}
-          alt="image15"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image16}
-          alt="image16"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-      </Marquee>
-      <Marquee className="p-20 text-sm -mt-20" direction="right">
-        <img
-          src={image6}
-          alt="image6"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image7}
-          alt="image7"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image5}
-          alt="image5"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image8}
-          alt="image8"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image9}
-          alt="image9"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image10}
-          alt="image10"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image4}
-          alt="image4"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image17}
-          alt="image17"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image18}
-          alt="image18"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image19}
-          alt="image19"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image20}
-          alt="image20"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image21}
-          alt="image21"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-        <img
-          src={image22}
-          alt="image22"
-          className="h-[220px] mx-6 border-4 rounded-xl border-[#92AF92] shadow-lg"
-        />
-      </Marquee>
-    </div>
+      <div className="surface-panel overflow-hidden px-0 py-6 md:py-8">
+        <Marquee className="py-4 text-sm">
+          {firstRowImages.map((image, index) => (
+            <img
+              src={image}
+              alt={`gallery image ${index + 1}`}
+              className="mx-4 h-[220px] rounded-[1.5rem] border-4 border-[#92AF92] shadow-lg shadow-[#014824]/10"
+              key={`gallery-first-${index}`}
+            />
+          ))}
+        </Marquee>
+
+        <Marquee className="py-4 text-sm" direction="right">
+          {secondRowImages.map((image, index) => (
+            <img
+              src={image}
+              alt={`gallery image ${index + 1 + firstRowImages.length}`}
+              className="mx-4 h-[220px] rounded-[1.5rem] border-4 border-[#92AF92] shadow-lg shadow-[#014824]/10"
+              key={`gallery-second-${index}`}
+            />
+          ))}
+        </Marquee>
+      </div>
+    </section>
   );
 };
 

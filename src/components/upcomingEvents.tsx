@@ -1,32 +1,26 @@
 // import poster from "../assets/upcomingevent.png";
 import poster2 from "../assets/iitm.jpg";
-import { Link } from "react-router-dom";
 
 const UpcomingEvents = () => {
   return (
-    <div className=" min-h-screen pb-12">
-      <hr />
-      <header>
-        <h1 className="font-kulimpark text-4xl md:text-6xl text-center mt-10">
-          Upcoming Events
-        </h1>
-      </header>
-      <div className="flex flex-col items-center justify-center w-full gap-10">
-        <div className="flex flex-col items-center justify-center mt-10 gap-4 mx-6">
+    <section className="border-t border-[#014824]/10">
+      <div className="section-shell section-stack">
+        <header className="section-title-row section-title-center">
+          <h1 className="section-title">Upcoming Events</h1>
+        </header>
+
+        <div className="surface-panel mx-auto flex max-w-4xl flex-col items-center gap-8 px-6 py-8 text-center md:px-10 md:py-10">
           <img
             src={poster2}
-            className=" w-[300px] md:w-[450px] rounded-2xl border-[#92AF92] border-4"
-            alt=""
+            className="w-full max-w-[300px] rounded-[1.75rem] border-4 border-[#92AF92] shadow-lg shadow-[#014824]/10 md:max-w-[450px]"
+            alt="Upcoming event poster"
           />
-
-        </div>
-        <Link to={"https://beige-lidia-31.tiiny.site/"}>
-          <button className="text-center text-xl lg:text-2xl p-3 hover:scale-105 ease-in-out bg-[#89b8ad] rounded-xl text-black w-fit m-auto font-kulimpark ">
+          <a href="https://beige-lidia-31.tiiny.site/" className="brand-button">
             View RIDE Rules
-          </button>
-        </Link>
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

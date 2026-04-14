@@ -1,23 +1,25 @@
-import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 
 const Hero = () => {
   return (
-    <div className="py-10 max-w-[100%] mb-12">
-      <section className="flex items-center justify-center">
-        <div className="mt-12 flex flex-col items-center gap-14">
-          <img src={logo} className="w-56 m-auto" alt="" />
-          <h1 className="text-3xl md:text-5xl lg:text-7xl font-kumbhsansbold w-3/4 text-center m-auto text-[#0C4428]">
+    <section className="section-shell section-stack">
+      <div className="surface-panel px-6 py-14 md:px-12 md:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 text-center md:gap-12">
+          <div className="flex h-28 w-28 items-center justify-center rounded-full bg-white/70 shadow-md shadow-[#014824]/10 md:h-36 md:w-36">
+            <img src={logo} className="w-20 md:w-24" alt="TNECFWA logo" />
+          </div>
+          <h1 className="font-kumbhsansbold text-3xl leading-tight text-[#0C4428] md:text-5xl lg:text-7xl">
             Tamil Nadu Engineering College Faculty Welfare Association
           </h1>
-          <Link to={"https://forms.gle/bsd9nu1eefhNWMHY7"}>
-            <button className="text-center text-xl lg:text-2xl p-3 hover:scale-105 ease-in-out bg-[#89b8ad] rounded-xl text-black w-fit m-auto font-kulimpark">
-              Membership Form
-            </button>
-          </Link>
+          <a
+            href="https://forms.gle/bsd9nu1eefhNWMHY7"
+            className="brand-button"
+          >
+            Membership Form
+          </a>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };
 

@@ -26,11 +26,11 @@ const MobileNavbar = () => {
   };
 
   return (
-    <div className="flex min-w-full md:hidden px-3 md:py-auto py-5 justify-between bg-[#AEE5D8] shadow-gray-500 shadow-md">
-      <div className="flex justify-center items-center gap-2 mx-3">
-        <img src={logo} className="w-10" alt="logosvg" />
-        <a href="/">
-          <h1 className="flex text-2xl gap-1 font-koulen font-[700] text-[#014824]">
+    <div className="relative border-b border-[#014824]/10 bg-[#AEE5D8] shadow-md shadow-[#014824]/10 md:hidden">
+      <div className="flex min-w-full items-center justify-between px-4 py-4">
+        <a href="/" className="flex items-center gap-3">
+          <img src={logo} className="h-10 w-10 object-contain" alt="TNECFWA logo" />
+          <h1 className="flex text-2xl font-koulen font-[700] tracking-[0.08em] text-[#014824]">
             TNECFWA
           </h1>
         </a>
@@ -41,21 +41,22 @@ const MobileNavbar = () => {
         onClose={() => toggleMobileDrawer(false)}
         position=""
       >
-        <PageContainer className="grid overflow-hidden min-h-screen max-h-screen h-full place-items-center grid-cols-1">
-          <nav className="flex flex-col items-center space-y-4">
+        <PageContainer className="grid min-h-screen h-full place-items-center px-5 py-10">
+          <nav className="surface-panel flex w-full max-w-sm flex-col gap-4 p-5">
             {/* Map over NavbarInfo to render navigation links */}
-            {NavbarInfo.map((item, index) => {
+            {NavbarInfo.map((item) => {
               return (
-                <div className="flex">
-                  <img src={item.src} alt="" />
-                  <a
-                    className="font-kufam text-lg rounded-lg transition-all ease-in-out p-2"
-                    href={item.href}
-                    key={index}
-                  >
-                    {item.title}
-                  </a>
-                </div>
+                <a
+                  className="flex items-center gap-3 rounded-full border border-[#014824]/10 bg-white/70 px-4 py-3 font-kufam text-base capitalize text-[#014824] shadow-sm"
+                  href={item.href}
+                  key={item.title}
+                  onClick={() => toggleMobileDrawer(false)}
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#014824]/8">
+                    <img src={item.src} alt="" className="h-4 w-4 object-contain" />
+                  </span>
+                  <span className="font-kufam text-base">{item.title}</span>
+                </a>
               );
             })}
           </nav>
@@ -63,7 +64,7 @@ const MobileNavbar = () => {
       </CompleteDrawer>
       {/* Render custom button with hamburger icon */}
       <CustomButton
-        className="text-xl"
+        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-[#014824]/10 bg-white/60 text-xl text-[#014824] shadow-sm"
         onClick={() => toggleMobileDrawer(!open)}
       >
         <Icons.Hamburger />
