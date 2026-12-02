@@ -1,74 +1,173 @@
-import "react-alice-carousel/lib/alice-carousel.css";
-import AliceCarousel from "react-alice-carousel";
+import { useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiPause, FiPlay } from "react-icons/fi";
+import preview1 from "../assets/site/activity-video-1.webp";
+import preview4 from "../assets/site/activity-video-4.webp";
+import preview6 from "../assets/site/activity-video-6.webp";
+import Media from "./media";
 
-const videoEmbeds = [
+const youtubeId = "tEwqA7utVAA";
+const pandemicTitle = "Plight of Faculty during Pandemic";
+const videos = [
   {
-    src: "https://www.youtube.com/embed/7RMYgiDagsg?si=3yeOpnxoTCwNGlC7",
-    title: "video 1",
+    number: 1,
+    title: pandemicTitle,
+    preview: preview1,
+    platform: "YouTube",
+    url: `https://www.youtube.com/watch?v=${youtubeId}`,
+    embed: `https://www.youtube.com/embed/${youtubeId}?autoplay=1`,
   },
-  {
-    src: "https://www.youtube.com/embed/YecyjmFJZ9o?si=S7EIN_2m27JEGWl4",
-    title: "video 2",
-  },
-  {
-    src: "https://www.youtube.com/embed/tEwqA7utVAA?si=Xh2IazdExPr7VeIm",
-    title: "video 3",
-  },
-  {
-    src: "https://www.facebook.com/plugins/video.php?height=235&href=https%3A%2F%2Fwww.facebook.com%2FTNECFWA%2Fvideos%2F3516944825234522%2F&show_text=false&width=560&t=0",
-    title: "video 4",
-  },
-  {
-    src: "https://www.facebook.com/plugins/video.php?height=234&href=https%3A%2F%2Fwww.facebook.com%2FTNECFWA%2Fvideos%2F1009936726721550%2F&show_text=false&width=560&t=0",
-    title: "video 5",
-  },
-  {
-    src: "https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2FTNECFWA%2Fvideos%2F1865592436948177%2F&show_text=false&width=560&t=0",
-    title: "video 6",
-  },
-  {
-    src: "https://www.facebook.com/plugins/video.php?height=249&href=https%3A%2F%2Fwww.facebook.com%2FTNECFWA%2Fvideos%2F314877854298607%2F&show_text=false&width=560&t=0",
-    title: "video 7",
-  },
-  {
-    src: "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Fasad.r.39%2Fvideos%2F2948257902091013%2F&show_text=false&width=333&t=0",
-    title: "video 8",
-  },
+  ...[
+    {
+      number: 4,
+      title: pandemicTitle,
+      preview: preview4,
+      path: "TNECFWA/videos/1865592436948177",
+    },
+    {
+      number: 6,
+      title: "TNECFWA and Aditya Birla Group webinar",
+      preview: preview6,
+      path: "asad.r.39/videos/2948257902091013",
+    },
+  ].map(({ number, title, preview, path }) => {
+    const url = `https://www.facebook.com/${path}/`;
+    return {
+      number,
+      title,
+      preview,
+      platform: "Facebook",
+      url,
+      embed: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=560&autoplay=true`,
+    };
+  }),
 ];
 
+const previewInterval = 6_000;
+
 const Activities = () => {
-  const responsive = {
-    0: { items: 1 },
-    1024: { items: 2 },
+  const [selected, setSelected] = useState(0);
+  const [playerOpen, setPlayerOpen] = useState(false);
+  const [autoAdvance, setAutoAdvance] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [inView, setInView] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<HTMLIFrameElement>(null);
+  const video = videos[selected];
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setAutoAdvance(!motion.matches);
+
+    const stopOnReducedMotion = (event: MediaQueryListEvent) => {
+      if (event.matches) setAutoAdvance(false);
+    };
+    motion.addEventListener("change", stopOnReducedMotion);
+    return () => motion.removeEventListener("change", stopOnReducedMotion);
+  }, []);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.intersectionRatio >= 0.5);
+    }, { threshold: 0.5 });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!autoAdvance || hovered || !inView || playerOpen) return;
+
+    const timer = window.setTimeout(() => setSelected((selected + 1) % videos.length), previewInterval);
+    return () => window.clearTimeout(timer);
+  }, [autoAdvance, hovered, inView, playerOpen, selected]);
+
+  useEffect(() => {
+    if (playerOpen) playerRef.current?.focus();
+  }, [playerOpen]);
+
+  const step = (direction: number) => {
+    setPlayerOpen(false);
+    setSelected((index) => (index + direction + videos.length) % videos.length);
   };
-  const items = videoEmbeds.map((video) => (
-    <div className="px-3 py-2" key={video.title}>
-      <iframe
-        className="aspect-video w-full rounded-[1.75rem] border-4 border-[#92AF92] bg-black shadow-lg shadow-[#014824]/10"
-        src={video.src}
-        title={video.title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-      ></iframe>
-    </div>
-  ));
 
   return (
-    <section className="section-shell section-stack">
-      <header className="section-title-row section-title-left">
-        <div className="section-title">activities</div>
-      </header>
-
-      <div className="surface-panel px-3 py-6 md:px-6 md:py-8">
-        <AliceCarousel
-          autoPlayInterval={4000}
-          mouseTracking
-          items={items}
-          autoPlay={true}
-          responsive={responsive}
-          infinite={true}
-          disableDotsControls
-        />
+    <section id="activities" className="site-section activities-section" aria-labelledby="activities-title">
+      <div className="site-shell">
+        <header className="section-heading">
+          <h2 id="activities-title" className="section-title">Activities &amp; media</h2>
+        </header>
+        <div className="activities-grid">
+          <div
+            className="recordings"
+            role="group"
+            aria-roledescription="carousel"
+            aria-labelledby="association-videos-title"
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setHovered(true);
+            }}
+            onPointerLeave={() => setHovered(false)}
+            onFocusCapture={(event) => {
+              if (event.target.matches(":focus-visible")) setAutoAdvance(false);
+            }}
+          >
+            <h3 id="association-videos-title">Association videos</h3>
+            <div className="video-frame" id="association-video-slide" ref={frameRef}>
+              {playerOpen ? (
+                <iframe
+                  ref={playerRef}
+                  src={video.embed}
+                  title={`Video ${video.number} — ${video.title} on ${video.platform}`}
+                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  className="video-play"
+                  type="button"
+                  aria-label={`Play video ${video.number}: ${video.title}`}
+                  onClick={() => setPlayerOpen(true)}
+                >
+                  <img className="video-preview" src={video.preview} alt="" loading="lazy" decoding="async" />
+                  <span className="video-play-icon"><FiPlay aria-hidden="true" /></span>
+                  <span className="video-caption">
+                    <span className="video-caption-source">Video {video.number} · {video.platform}</span>
+                    {video.title}
+                  </span>
+                </button>
+              )}
+            </div>
+            <div className="video-controls">
+              <div className="video-carousel-nav" role="group" aria-label="Video carousel controls">
+                <button
+                  className="icon-button"
+                  type="button"
+                  aria-label={autoAdvance ? "Pause preview rotation" : "Start preview rotation"}
+                  aria-controls="association-video-slide"
+                  disabled={playerOpen}
+                  onClick={() => setAutoAdvance((enabled) => !enabled)}
+                >
+                  {autoAdvance ? <FiPause aria-hidden="true" /> : <FiPlay aria-hidden="true" />}
+                </button>
+                <button className="icon-button" type="button" aria-label="Previous video" aria-controls="association-video-slide" onClick={() => step(-1)}>
+                  <FiChevronLeft aria-hidden="true" />
+                </button>
+                <span className="video-carousel-position" aria-live={autoAdvance && !hovered ? "off" : "polite"} aria-atomic="true">
+                  <span aria-hidden="true">{selected + 1} / {videos.length}</span>
+                  <span className="visually-hidden">Video {video.number}, {selected + 1} of {videos.length}. {video.title}</span>
+                </span>
+                <button className="icon-button" type="button" aria-label="Next video" aria-controls="association-video-slide" onClick={() => step(1)}>
+                  <FiChevronRight aria-hidden="true" />
+                </button>
+              </div>
+              <a className="text-link" href={video.url}>
+                Open on {video.platform} <FiArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <Media />
+        </div>
       </div>
     </section>
   );

@@ -1,46 +1,77 @@
-import { NavbarInfo } from "../utils/constant";
-import logo from "../assets/logo.png";
-/**
- * MainNavbar component renders the main navigation bar.
- *
- * @returns {JSX.Element} - Returns the JSX element representing the main navigation bar.
- */
+import { useRef, useState } from "react";
+import { FiArrowUpRight, FiMail, FiMapPin, FiMenu, FiPhone, FiX } from "react-icons/fi";
+import { useLocation } from "react-router-dom";
+import logo from "../assets/site/association-mark.webp";
+import { associationName, email, membershipUrl, navigation, phone } from "../utils/constant";
+
 const MainNavbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const { hash } = useLocation();
+
   return (
-    <header className="hidden w-full border-b border-[#014824]/10 bg-[#AEE5D8] shadow-md shadow-[#014824]/10 md:block">
-      <div className="mx-auto flex w-full max-w-[123rem] items-center justify-between gap-8 px-8 py-4 lg:px-12">
-        <a href="/" className="flex shrink-0 items-center gap-3">
-          <img
-            src={logo}
-            className="h-12 w-12 object-contain"
-            alt="TNECFWA logo"
-          />
-          <h1 className="font-koulen text-[2rem] font-[700] leading-none tracking-[0.08em] text-[#014824]">
-            TNECFWA
-          </h1>
+    <header className="site-header" id="top">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+
+      <div className="utility-bar">
+        <div className="site-shell utility-inner">
+          <span><FiMapPin aria-hidden="true" /> Tamil Nadu, India</span>
+          <div className="utility-links">
+            <a href={`mailto:${email}`}><FiMail aria-hidden="true" /> {email}</a>
+            <a href={phone.href}><FiPhone aria-hidden="true" /> {phone.label}</a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="site-shell header-inner"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menuOpen) {
+            setMenuOpen(false);
+            menuButton.current?.focus();
+          }
+        }}
+      >
+        <a href="./" className="wordmark" aria-label={`${associationName} home`}>
+          <img src={logo} width="52" height="52" alt="" />
+          <span>
+            <strong>TNECFWA</strong>
+            <small>{associationName}</small>
+          </span>
         </a>
 
-        <nav className="flex items-center gap-3 lg:gap-4">
-          {NavbarInfo.map((item) => {
-            return (
-              <a
-                className="group flex items-center gap-3 rounded-full border border-[#014824]/10 bg-white/50 px-4 py-2 font-kufam text-sm font-medium capitalize text-[#014824] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#014824]/20 hover:bg-white/80 hover:shadow-md lg:px-5 lg:text-base"
-                href={item.href}
-                key={item.title}
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#014824]/8 transition-colors duration-200 group-hover:bg-[#014824]/14">
-                  <img
-                    src={item.src}
-                    alt=""
-                    className="h-4 w-4 object-contain"
-                  />
-                </span>
-                <span className="whitespace-nowrap leading-none">
-                  {item.title}
-                </span>
-              </a>
-            );
-          })}
+        <button
+          type="button"
+          ref={menuButton}
+          className="menu-toggle"
+          aria-controls="site-navigation"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          <span>{menuOpen ? "Close" : "Menu"}</span>
+        </button>
+
+        <nav
+          id="site-navigation"
+          className="site-navigation"
+          aria-label="Main navigation"
+          data-open={menuOpen}
+        >
+          {navigation.map(({ href, label }) => (
+            <a
+              className="nav-link"
+              key={href}
+              href={href}
+              aria-current={hash === href ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+          <a className="button button-primary nav-join" href={membershipUrl}>
+            Membership <FiArrowUpRight aria-hidden="true" />
+          </a>
         </nav>
       </div>
     </header>

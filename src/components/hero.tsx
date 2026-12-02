@@ -1,26 +1,135 @@
-import logo from "../assets/logo.png";
+import { useEffect, useState, type CSSProperties } from "react";
+import { FiArrowDown, FiArrowUpRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import projectPhoto from "../assets/site/faculty-event.webp";
+import smallProjectPhoto from "../assets/site/faculty-event-small.webp";
+import meetingPhoto from "../assets/site/gallerynew8.webp";
+import recognitionPhoto from "../assets/site/gallerynew3.webp";
+import teachingPhoto from "../assets/site/image8.webp";
+import { associationName, membershipUrl } from "../utils/constant";
 
-const Hero = () => {
+const slides = [
+  {
+    src: meetingPhoto,
+    caption: "Faculty collaboration",
+    alt: "Faculty members meet around a table.",
+    position: "55% 62%",
+  },
+  {
+    src: recognitionPhoto,
+    caption: "Recognising faculty contributions",
+    alt: "Faculty members gather to present a certificate.",
+    position: "54% 48%",
+  },
+  {
+    src: teachingPhoto,
+    caption: "Engineering education talks",
+    alt: "Attendees listen to a speaker at the front of a lecture hall.",
+    position: "50% 60%",
+  },
+  {
+    src: projectPhoto,
+    srcSet: `${smallProjectPhoto} 800w, ${projectPhoto} 1600w`,
+    caption: "Student project presentations",
+    alt: "Students demonstrate an engineering project to an auditorium audience.",
+    position: "57% 48%",
+  },
+];
+
+const slideInterval = 2_000;
+const slideshowStyle = { "--hero-slide-duration": `${slideInterval}ms` } as CSSProperties;
+
+const HeroSlideshow = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+
+  useEffect(() => {
+    if (hovered) return;
+
+    const timer = window.setTimeout(() => {
+      setActiveIndex((activeIndex + 1) % slides.length);
+    }, slideInterval);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, hovered]);
+
+  const step = (direction: number) => {
+    setActiveIndex((index) => (index + direction + slides.length) % slides.length);
+  };
+
   return (
-    <section className="section-shell section-stack">
-      <div className="surface-panel px-6 py-14 md:px-12 md:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 text-center md:gap-12">
-          <div className="flex h-28 w-28 items-center justify-center rounded-full bg-white/70 shadow-md shadow-[#014824]/10 md:h-36 md:w-36">
-            <img src={logo} className="w-20 md:w-24" alt="TNECFWA logo" />
-          </div>
-          <h1 className="font-kumbhsansbold text-3xl leading-tight text-[#0C4428] md:text-5xl lg:text-7xl">
-            Tamil Nadu Engineering College Faculty Welfare Association
-          </h1>
-          <a
-            href="https://forms.gle/bsd9nu1eefhNWMHY7"
-            className="brand-button"
-          >
-            Membership Form
-          </a>
+    <div
+      className="hero-photo"
+      style={slideshowStyle}
+      data-hovered={hovered}
+      role="group"
+      aria-roledescription="slideshow"
+      aria-label="TNECFWA gallery highlights"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          step(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}
+    >
+      {slides.map(({ src, srcSet, alt, position }, index) => (
+        <img
+          key={src}
+          src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? "(min-width: 760px) 51vw, 100vw" : undefined}
+          className="hero-slide-image"
+          style={{ objectPosition: position }}
+          data-active={index === activeIndex}
+          aria-hidden={index !== activeIndex}
+          loading={index === activeIndex ? "eager" : "lazy"}
+          alt={alt}
+        />
+      ))}
+
+      <div className="hero-slide-bar">
+        <p className="hero-slide-caption" aria-live={hovered ? "polite" : "off"} aria-atomic="true">
+          <span className="visually-hidden">Image {activeIndex + 1} of {slides.length}. </span>
+          {slides[activeIndex].caption}
+        </p>
+        <div className="hero-slide-controls" role="group" aria-label="Slideshow controls">
+          <button className="hero-slide-button" type="button" aria-label="Previous image" onClick={() => step(-1)}>
+            <FiChevronLeft aria-hidden="true" />
+          </button>
+          <span className="hero-slide-position" aria-hidden="true">{activeIndex + 1} / {slides.length}</span>
+          <button className="hero-slide-button" type="button" aria-label="Next image" onClick={() => step(1)}>
+            <FiChevronRight aria-hidden="true" />
+          </button>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
+
+const Hero = () => (
+  <section className="hero" aria-labelledby="hero-title">
+    <div className="hero-copy">
+      <p className="eyebrow hero-eyebrow">Engineering education in Tamil Nadu</p>
+      <h1 id="hero-title">A collective voice for engineering faculty<span>.</span></h1>
+      <p className="hero-description">
+        The {associationName} brings educators together to advance faculty welfare,
+        academic freedom, and engineering education.
+      </p>
+      <div className="hero-actions">
+        <a className="button button-gold" href={membershipUrl}>
+          Join the association <FiArrowUpRight aria-hidden="true" />
+        </a>
+        <a className="text-link hero-link" href="#about">
+          About us <FiArrowDown aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <HeroSlideshow />
+  </section>
+);
 
 export default Hero;
