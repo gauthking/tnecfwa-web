@@ -1,68 +1,54 @@
 import { useState } from "react";
 import { FiArrowRight } from "react-icons/fi";
-import president from "../assets/site/president.webp";
-import vpresident from "../assets/site/vp.webp";
-import sec from "../assets/site/secretary.webp";
-import tr from "../assets/site/treasurer.webp";
-import jtsec from "../assets/site/jtsec.webp";
+import vijayaraja from "../assets/site/vijayaraja-k.webp";
+import elangovan from "../assets/site/r-r-elangovan.webp";
+import jayababu from "../assets/site/a-jayababu.webp";
+import asadAhmed from "../assets/site/asad-ahmed-r.webp";
+import praveenJoe from "../assets/site/praveen-joe-r.webp";
+import karunakaran from "../assets/site/c-s-karunakaran.webp";
 import SiteDialog from "./site-dialog";
 
-const officeBearers = [
-  {
-    image: president,
-    name: "Dr Vijayaraja K",
-    role: "President",
-  },
-  {
-    image: vpresident,
-    name: "Prof R R Elangovan",
-    role: "Vice President",
-  },
-  {
-    image: sec,
-    name: "Dr Nadaraja Pillai",
-    role: "Secretary",
-  },
-  {
-    image: tr,
-    name: "Dr Asad Ahmed R",
-    role: "Treasurer",
-  },
-  {
-    image: jtsec,
-    name: "Prof C S Karunakaran",
-    role: "Joint Secretary",
-  },
-];
+const offices = {
+  president: { image: vijayaraja, name: "Dr Vijayaraja K", role: "President" },
+  vicePresident: { image: elangovan, name: "Prof R R Elangovan", role: "Vice President" },
+  secretary: { image: jayababu, name: "Dr A Jayababu", role: "Secretary" },
+  treasurer: { image: asadAhmed, name: "Dr Asad Ahmed R", role: "Treasurer" },
+  secretaryCB: { image: praveenJoe, name: "Dr Praveen Joe R", role: "Secretary (CB)" },
+  jointSecretary: { image: karunakaran, name: "Prof C S Karunakaran", role: "Jt Secretary" },
+};
 
-const ecMembers = [
-  "Dr Vijayaraja K, President",
-  "Prof R R Elangovan, Vice President",
-  "Dr Nadaraja Pillai, Secretary",
-  "Prof C S Karunakaran, Jt Secretary",
-  "Dr Asad Ahmed R, Founder & Treasurer",
-  "Dr Prem Kumar, Former Secretary & EC Member",
-  "Dr K Satish Kumar, EC Member",
-  "Prof Ramakrishna, EC Member",
-  "Dr Shanmuganathan, EC Member",
-  "Prof A Jayababu, EC Member",
-  "Dr Praveen Joe I R, EC Member",
-  "Prof R K Muthuraman, EC Member",
-  "Dr Ravichandran, EC Member",
-  "Dr Sankaran Arumugam, EC Member",
-  "Prof John Alexander, EC Member",
-  "Dr F Fareeza, EC Member",
+const officeBearers = Object.values(offices);
+
+const committeeMembers = [
+  offices.president,
+  offices.vicePresident,
+  offices.secretary,
+  offices.secretaryCB,
+  offices.jointSecretary,
+  { name: offices.treasurer.name, role: "Founder & Treasurer" },
+  { name: "Dr Prem Kumar", role: "Former Secretary & EC Member" },
+  { name: "Dr S Nadaraja Pillai", role: "Former Secretary & EC Member" },
+  { name: "Prof R K Muthuraman", role: "EC Member" },
+  { name: "Prof Ramakrishna", role: "EC Member" },
+  { name: "Dr. V. Vandana Devi", role: "EC Member" },
+  { name: "Dr K Satish Kumar", role: "EC Member" },
+  { name: "Dr V K Shanmuganathan", role: "EC Member" },
+  { name: "Dr Ravichandran", role: "EC Member" },
+  { name: "Prof John Alexander", role: "EC Member" },
+  { name: "Dr. Inba Rexy", role: "EC Member" },
+  { name: "Dr. F. Fareeza", role: "EC Member" },
+  { name: "Dr. Kalyani", role: "EC Member" },
 ];
 
 const OfficeBearers = () => {
-  const [open, setOpen] = useState(false);
+  const [committeeOpen, setCommitteeOpen] = useState(false);
 
   return (
     <section id="leadership" className="site-section leadership-section" aria-labelledby="leadership-title">
       <div className="site-shell">
         <header className="section-heading section-heading-split">
           <h2 id="leadership-title" className="section-title">Office bearers</h2>
-          <button className="text-link" type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
+          <button className="text-link" type="button" aria-haspopup="dialog" onClick={() => setCommitteeOpen(true)}>
             View Executive Committee <FiArrowRight aria-hidden="true" />
           </button>
         </header>
@@ -78,13 +64,19 @@ const OfficeBearers = () => {
         </ul>
       </div>
 
-      <SiteDialog id="committee-title" title="Executive Committee" open={open} onClose={() => setOpen(false)}>
-        <ul className="committee-list">
-          {ecMembers.map((member) => {
-            const [name, role] = member.split(", ");
-            return <li key={name}><strong>{name}</strong><span>{role}</span></li>;
-          })}
-        </ul>
+      <SiteDialog
+        id="committee-title"
+        title="Executive Committee"
+        open={committeeOpen}
+        onClose={() => setCommitteeOpen(false)}
+      >
+        <ol className="committee-list">
+          {committeeMembers.map(({ name, role }) => (
+            <li key={name}>
+              <div><strong>{name}</strong><span>{role}</span></div>
+            </li>
+          ))}
+        </ol>
       </SiteDialog>
     </section>
   );

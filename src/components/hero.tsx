@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { FiArrowDown, FiArrowUpRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight, FiCalendar, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import projectPhoto from "../assets/site/faculty-event.webp";
 import smallProjectPhoto from "../assets/site/faculty-event-small.webp";
 import meetingPhoto from "../assets/site/gallerynew8.webp";
@@ -109,7 +109,7 @@ const HeroSlideshow = () => {
   );
 };
 
-const Hero = () => (
+const Hero = ({ currentEventTitle }: { currentEventTitle?: string }) => (
   <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy">
       <p className="eyebrow hero-eyebrow">Engineering education in Tamil Nadu</p>
@@ -126,6 +126,11 @@ const Hero = () => (
           About us <FiArrowDown aria-hidden="true" />
         </a>
       </div>
+      {currentEventTitle && (
+        <a className="text-link hero-event-link" href="#current-events">
+          <FiCalendar aria-hidden="true" /> View {currentEventTitle} <FiArrowDown aria-hidden="true" />
+        </a>
+      )}
     </div>
 
     <HeroSlideshow />
