@@ -7,6 +7,7 @@ import { email } from "../utils/constant";
 
 const events = [
   {
+    hidden: true,
     label: "Call for applications",
     title: "Faculty Awards & Conference on New Age Skills for Teachers",
     dateLabel: "Application deadline",
@@ -31,6 +32,8 @@ const events = [
   },
 ];
 
+const visibleEvents = events.filter((event) => !event.hidden);
+
 const Events = () => (
   <section id="events" className="site-section events-section" aria-labelledby="events-title">
     <div className="site-shell">
@@ -39,7 +42,7 @@ const Events = () => (
       </header>
 
       <div className="event-list">
-        {events.map(({ label, title, dateLabel, dateTime, date, description, poster, preview, applicationUrl }) => (
+        {visibleEvents.map(({ label, title, dateLabel, dateTime, date, description, poster, preview, applicationUrl }) => (
           <article className="event-feature" key={title}>
             <div className="event-copy">
               <p className="eyebrow">{label}</p>
