@@ -6,6 +6,8 @@ import voyagerPoster from "../assets/site/voyager-webinar-2026.webp";
 import voyagerPreview from "../assets/site/voyager-webinar-2026-preview.webp";
 import ride2025Poster from "../assets/iitm.jpg";
 import ride2025Preview from "../assets/site/ride-2025-preview.webp";
+import pmistSpacePoster from "../assets/site/space-footprints-pmist-2025.png";
+import pmistSpacePreview from "../assets/site/space-footprints-pmist-2025-preview.webp";
 import spacePoster from "../assets/upcomingevents5.jpg";
 import spacePreview from "../assets/site/upcomingevents5.webp";
 import facultyAwards2025Poster from "../assets/upcomingevent3.jpg";
@@ -88,6 +90,16 @@ const archivedEvents: EventEntry[] = [
     poster: ride2025Poster,
     preview: ride2025Preview,
     action: { href: "https://beige-lidia-31.tiiny.site/", label: "View 2025 RIDE rules" },
+  },
+  {
+    id: "footprints-in-space-pmist-2025",
+    title: "Expanding Human Footprints in Space",
+    label: "Past webinar",
+    dateTime: "2025-12-08T18:00:00+05:30",
+    date: "8 December 2025, 6:00 PM",
+    description: "A webinar with Dr. Kshitij Mall, organised with Periyar Maniammai Institute of Science and Technology, Thanjavur.",
+    poster: pmistSpacePoster,
+    preview: pmistSpacePreview,
   },
   {
     id: "footprints-in-space-2025",

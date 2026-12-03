@@ -1,18 +1,25 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { FiArrowDown, FiArrowUpRight, FiCalendar, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {
+  FiArrowDown,
+  FiArrowUpRight,
+  FiCalendar,
+  FiChevronLeft,
+  FiChevronRight,
+} from "react-icons/fi";
 import projectPhoto from "../assets/site/faculty-event.webp";
 import smallProjectPhoto from "../assets/site/faculty-event-small.webp";
-import meetingPhoto from "../assets/site/gallerynew8.webp";
+import rideAwardsPhoto from "../assets/site/IMG_2254.webp";
 import recognitionPhoto from "../assets/site/gallerynew3.webp";
 import teachingPhoto from "../assets/site/image8.webp";
 import { associationName, membershipUrl } from "../utils/constant";
 
 const slides = [
   {
-    src: meetingPhoto,
-    caption: "Faculty collaboration",
-    alt: "Faculty members meet around a table.",
-    position: "55% 62%",
+    src: rideAwardsPhoto,
+    caption: "RIDE Grand Finale prize presentation",
+    alt: "A plaque is presented on stage at the RIDE Grand Finale at IIT Madras.",
+    position: "50% 75%",
+    transformOrigin: "center bottom",
   },
   {
     src: recognitionPhoto,
@@ -36,7 +43,9 @@ const slides = [
 ];
 
 const slideInterval = 2_000;
-const slideshowStyle = { "--hero-slide-duration": `${slideInterval}ms` } as CSSProperties;
+const slideshowStyle = {
+  "--hero-slide-duration": `${slideInterval}ms`,
+} as CSSProperties;
 
 const HeroSlideshow = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -52,7 +61,9 @@ const HeroSlideshow = () => {
   }, [activeIndex, hovered]);
 
   const step = (direction: number) => {
-    setActiveIndex((index) => (index + direction + slides.length) % slides.length);
+    setActiveIndex(
+      (index) => (index + direction + slides.length) % slides.length,
+    );
   };
 
   return (
@@ -68,21 +79,22 @@ const HeroSlideshow = () => {
       }}
       onPointerLeave={() => setHovered(false)}
       onKeyDown={(event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+          return;
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
           step(event.key === "ArrowLeft" ? -1 : 1);
         }
       }}
     >
-      {slides.map(({ src, srcSet, alt, position }, index) => (
+      {slides.map(({ src, srcSet, alt, position, transformOrigin }, index) => (
         <img
           key={src}
           src={src}
           srcSet={srcSet}
           sizes={srcSet ? "(min-width: 760px) 51vw, 100vw" : undefined}
           className="hero-slide-image"
-          style={{ objectPosition: position }}
+          style={{ objectPosition: position, transformOrigin }}
           data-active={index === activeIndex}
           aria-hidden={index !== activeIndex}
           loading={index === activeIndex ? "eager" : "lazy"}
@@ -91,16 +103,38 @@ const HeroSlideshow = () => {
       ))}
 
       <div className="hero-slide-bar">
-        <p className="hero-slide-caption" aria-live={hovered ? "polite" : "off"} aria-atomic="true">
-          <span className="visually-hidden">Image {activeIndex + 1} of {slides.length}. </span>
+        <p
+          className="hero-slide-caption"
+          aria-live={hovered ? "polite" : "off"}
+          aria-atomic="true"
+        >
+          <span className="visually-hidden">
+            Image {activeIndex + 1} of {slides.length}.{" "}
+          </span>
           {slides[activeIndex].caption}
         </p>
-        <div className="hero-slide-controls" role="group" aria-label="Slideshow controls">
-          <button className="hero-slide-button" type="button" aria-label="Previous image" onClick={() => step(-1)}>
+        <div
+          className="hero-slide-controls"
+          role="group"
+          aria-label="Slideshow controls"
+        >
+          <button
+            className="hero-slide-button"
+            type="button"
+            aria-label="Previous image"
+            onClick={() => step(-1)}
+          >
             <FiChevronLeft aria-hidden="true" />
           </button>
-          <span className="hero-slide-position" aria-hidden="true">{activeIndex + 1} / {slides.length}</span>
-          <button className="hero-slide-button" type="button" aria-label="Next image" onClick={() => step(1)}>
+          <span className="hero-slide-position" aria-hidden="true">
+            {activeIndex + 1} / {slides.length}
+          </span>
+          <button
+            className="hero-slide-button"
+            type="button"
+            aria-label="Next image"
+            onClick={() => step(1)}
+          >
             <FiChevronRight aria-hidden="true" />
           </button>
         </div>
@@ -112,11 +146,15 @@ const HeroSlideshow = () => {
 const Hero = ({ currentEventTitle }: { currentEventTitle?: string }) => (
   <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy">
-      <p className="eyebrow hero-eyebrow">Engineering education in Tamil Nadu</p>
-      <h1 id="hero-title">A collective voice for engineering faculty<span>.</span></h1>
+      <p className="eyebrow hero-eyebrow">
+        Engineering education in Tamil Nadu
+      </p>
+      <h1 id="hero-title">
+        A collective voice for Engineering Faculty<span>.</span>
+      </h1>
       <p className="hero-description">
-        The {associationName} brings educators together to advance faculty welfare,
-        academic freedom, and engineering education.
+        The {associationName} brings educators together to advance faculty
+        welfare, academic freedom, and engineering education.
       </p>
       <div className="hero-actions">
         <a className="button button-gold" href={membershipUrl}>
@@ -128,7 +166,8 @@ const Hero = ({ currentEventTitle }: { currentEventTitle?: string }) => (
       </div>
       {currentEventTitle && (
         <a className="text-link hero-event-link" href="#current-events">
-          <FiCalendar aria-hidden="true" /> View {currentEventTitle} <FiArrowDown aria-hidden="true" />
+          <FiCalendar aria-hidden="true" /> View {currentEventTitle}{" "}
+          <FiArrowDown aria-hidden="true" />
         </a>
       )}
     </div>

@@ -10,11 +10,23 @@ import SiteDialog from "./site-dialog";
 
 const offices = {
   president: { image: vijayaraja, name: "Dr Vijayaraja K", role: "President" },
-  vicePresident: { image: elangovan, name: "Prof R R Elangovan", role: "Vice President" },
+  vicePresident: {
+    image: elangovan,
+    name: "Prof R R Elangovan",
+    role: "Vice President",
+  },
   secretary: { image: jayababu, name: "Dr A Jayababu", role: "Secretary" },
   treasurer: { image: asadAhmed, name: "Dr Asad Ahmed R", role: "Treasurer" },
-  secretaryCB: { image: praveenJoe, name: "Dr Praveen Joe R", role: "Secretary (CB)" },
-  jointSecretary: { image: karunakaran, name: "Prof C S Karunakaran", role: "Jt Secretary" },
+  secretaryCB: {
+    image: praveenJoe,
+    name: "Dr Praveen Joe I R",
+    role: "Secretary (CB)",
+  },
+  jointSecretary: {
+    image: karunakaran,
+    name: "Prof C S Karunakaran",
+    role: "Jt Secretary",
+  },
 };
 
 const officeBearers = Object.values(offices);
@@ -44,11 +56,22 @@ const OfficeBearers = () => {
   const [committeeOpen, setCommitteeOpen] = useState(false);
 
   return (
-    <section id="leadership" className="site-section leadership-section" aria-labelledby="leadership-title">
+    <section
+      id="leadership"
+      className="site-section leadership-section"
+      aria-labelledby="leadership-title"
+    >
       <div className="site-shell">
         <header className="section-heading section-heading-split">
-          <h2 id="leadership-title" className="section-title">Office bearers</h2>
-          <button className="text-link" type="button" aria-haspopup="dialog" onClick={() => setCommitteeOpen(true)}>
+          <h2 id="leadership-title" className="section-title">
+            Office bearers
+          </h2>
+          <button
+            className="text-link"
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => setCommitteeOpen(true)}
+          >
             View Executive Committee <FiArrowRight aria-hidden="true" />
           </button>
         </header>
@@ -73,7 +96,10 @@ const OfficeBearers = () => {
         <ol className="committee-list">
           {committeeMembers.map(({ name, role }) => (
             <li key={name}>
-              <div><strong>{name}</strong><span>{role}</span></div>
+              <div>
+                <strong>{name}</strong>
+                <span>{role}</span>
+              </div>
             </li>
           ))}
         </ol>
